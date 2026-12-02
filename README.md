@@ -8,14 +8,15 @@ behaves the same way; Shift no longer reverses through the tab strip.
 
 - Zotero 9.0.x and 10.0.x
 - Node.js 24 or a current LTS release for development
+- pnpm 11.29.0
 
 ## Development
 
 Install dependencies and create an installable XPI:
 
 ```sh
-npm install
-npm run build
+pnpm install --frozen-lockfile
+pnpm run build
 ```
 
 The XPI is written under `.scaffold/build/`.
@@ -24,7 +25,7 @@ For live development, copy `.env.example` to `.env`, set the Zotero executable
 and profile paths, then run:
 
 ```sh
-npm start
+pnpm start
 ```
 
 ## Structure

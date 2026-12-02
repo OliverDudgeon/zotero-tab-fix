@@ -1,0 +1,19 @@
+minimumReleaseAge: 10080
+minimumReleaseAgeStrict: true
+minimumReleaseAgeIgnoreMissingTime: false
+blockExoticSubdeps: true
+trustPolicy: no-downgrade
+overrides:
+  # Zotero type declarations reference these packages. Use registry releases
+  # in place of the Git dependencies declared by zotero-types.
+  zotero-types>epubjs: 0.3.93
+  zotero-types>pdfjs-dist: 5.4.624
+  # Patched versions for advisories in the EPUB types and test tooling.
+  epubjs>@xmldom/xmldom: ^0.8.15
+  mocha>glob: ^14.0.6
+  mocha>minimatch: ^11.0.8
+allowBuilds:
+  "@swc/core": false
+  core-js: false
+  es5-ext: false
+  esbuild: false

@@ -1,3 +1,4 @@
+import { build } from "esbuild";
 import { defineConfig } from "zotero-plugin-scaffold";
 import pkg from "./package.json";
 
@@ -41,6 +42,21 @@ export default defineConfig({
 
   test: {
     waitForPlugin: `() => Zotero.${pkg.config.addonInstance}.data.initialized`,
+    hooks: {
+      async "test:prebuild"() {
+        // Scaffold otherwise downloads Chai from chaijs.com.
+        await build({
+          stdin: {
+            contents: 'export * from "chai";',
+            resolveDir: process.cwd(),
+          },
+          bundle: true,
+          format: "iife",
+          globalName: "chai",
+          outfile: ".scaffold/cache/chai.js",
+        });
+      },
+    },
   },
 
   // If you need to see a more detailed log, uncomment the following line:
